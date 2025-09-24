@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { getBooks } from '@/lib/data';
 import AddBookDialog from './add-book-dialog';
 import AdminBookCard from './admin-book-card';
@@ -13,12 +13,12 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('Semua');
 
-  useState(() => {
+  useEffect(() => {
     getBooks().then(data => {
       setBooks(data);
       setLoading(false);
     });
-  });
+  }, []);
 
   const filteredBooks = useMemo(() => {
     if (selectedCategory === 'Semua') {
