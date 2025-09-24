@@ -1,3 +1,5 @@
+'use server';
+
 import type { Book } from './types';
 import { slugify } from './utils';
 import fs from 'fs/promises';
@@ -13,8 +15,17 @@ async function readBooksFromFile(): Promise<Book[]> {
     return JSON.parse(fileContent);
   } catch (error) {
     // If the file doesn't exist or is empty, return an empty array
+    if (isNodeError(error) && error.code === 'ENOENT') {
+      return [];
+    }
+    // For other errors, it's better to know what's happening
+    console.error('Failed to read books.json:', error);
     return [];
   }
+}
+
+function isNodeError(error: unknown): error is NodeJS.ErrnoException {
+    return error instanceof Error;
 }
 
 // Helper function to write books to the file
@@ -42,13 +53,14 @@ export async function addBook(bookData: Omit<Book, 'id'>): Promise<Book> {
   return newBook;
 }
 
-export async function updateBook(id: string, bookData: Omit<Book, 'id'>): Promise<Book | null> {
+export async function updateBook(id: string, bookData: Partial<Omit<Book, 'id'>>): Promise<Book | null> {
     const books = await readBooksFromFile();
     const bookIndex = books.findIndex(b => b.id === id);
     if (bookIndex === -1) {
         return null;
     }
-    const updatedBook = { ...books[bookIndex], ...bookData };
+    // Make sure to merge existing data with new data
+    const updatedBook = { ...books[bookIndex], ...bookData, id };
     books[bookIndex] = updatedBook;
     await writeBooksToFile(books);
     return updatedBook;
@@ -64,9 +76,11 @@ export async function deleteBook(id: string): Promise<void> {
 async function initializeData() {
     const books = await readBooksFromFile();
     if (books.length === 0) {
-        // You can add initial data here if needed in the future
         await writeBooksToFile([]);
     }
 }
 
-initializeData();
+// We only want to run this once on server start, not on every import.
+// A simple way is to just let it run. If the file exists, reading is fast.
+// If not, it will be created.
+initializeData().catch(console.error);

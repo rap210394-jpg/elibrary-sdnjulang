@@ -2,7 +2,7 @@
 
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
-import { addBook, updateBook, deleteBook } from './data';
+import { addBook, updateBook, deleteBook, getBooks as getBooksData } from './data';
 import { bookCategories } from './types';
 import { autoCategoryFromURL } from '@/ai/flows/auto-category-from-url';
 import { generateBookCover } from '@/ai/flows/auto-generate-book-cover';
@@ -19,6 +19,9 @@ const BookSchema = z.object({
   imageHint: z.string().optional().default('sampul buku'),
 });
 
+const PartialBookSchema = BookSchema.partial().required({ id: true });
+
+
 export type FormState = {
   message: string;
   errors?: Record<string, string[] | undefined>;
@@ -26,7 +29,7 @@ export type FormState = {
 };
 
 export async function createBookAction(prevState: FormState, formData: FormData): Promise<FormState> {
-  const validatedFields = BookSchema.safeParse({
+  const validatedFields = BookSchema.omit({id: true}).safeParse({
     title: formData.get('title'),
     author: formData.get('author'),
     year: formData.get('year'),
@@ -56,7 +59,7 @@ export async function createBookAction(prevState: FormState, formData: FormData)
 }
 
 export async function updateBookAction(prevState: FormState, formData: FormData): Promise<FormState> {
-  const validatedFields = BookSchema.safeParse({
+  const validatedFields = PartialBookSchema.safeParse({
     id: formData.get('id'),
     title: formData.get('title'),
     author: formData.get('author'),
@@ -75,12 +78,10 @@ export async function updateBookAction(prevState: FormState, formData: FormData)
     };
   }
 
-  if (!validatedFields.data.id) {
-    return { message: 'ID buku tidak ditemukan.', success: false };
-  }
+  const { id, ...bookData } = validatedFields.data;
   
   try {
-    await updateBook(validatedFields.data.id, validatedFields.data);
+    await updateBook(id, bookData);
     revalidatePath('/admin');
     revalidatePath('/user');
     return { message: 'Buku berhasil diperbarui!', success: true };
@@ -129,5 +130,15 @@ export async function generateCoverAction(title: string, author: string) {
   } catch (e) {
     console.error(e);
     return { error: 'Gagal membuat sampul buku.' };
+  }
+}
+
+export async function getBooksAction() {
+  try {
+    const books = await getBooksData();
+    return { books };
+  } catch (error) {
+    console.error(error);
+    return { error: 'Gagal mengambil data buku.' };
   }
 }

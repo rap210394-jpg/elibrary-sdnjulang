@@ -1,24 +1,36 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import { getBooks } from '@/lib/data';
+import { getBooksAction } from '@/lib/actions';
 import BookCard from '@/components/book-card';
 import { BookOpenCheck } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { bookCategories, type Book } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
 
 export default function UserPage() {
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('Semua');
+  const { toast } = useToast();
 
   useEffect(() => {
-    getBooks().then(data => {
-      setBooks(data);
+    async function fetchBooks() {
+      const result = await getBooksAction();
+      if (result.books) {
+        setBooks(result.books);
+      } else if(result.error) {
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: result.error,
+        });
+      }
       setLoading(false);
-    });
-  }, []);
+    }
+    fetchBooks();
+  }, [toast]);
 
   const filteredBooks = useMemo(() => {
     if (selectedCategory === 'Semua') {
