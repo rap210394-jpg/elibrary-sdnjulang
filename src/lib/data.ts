@@ -82,3 +82,18 @@ export async function addBook(bookData: Omit<Book, 'id'>): Promise<Book> {
   books.unshift(newBook);
   return Promise.resolve(newBook);
 }
+
+export async function updateBook(id: string, bookData: Omit<Book, 'id'>): Promise<Book | null> {
+    const bookIndex = books.findIndex(b => b.id === id);
+    if (bookIndex === -1) {
+        return null;
+    }
+    const updatedBook = { ...books[bookIndex], ...bookData };
+    books[bookIndex] = updatedBook;
+    return Promise.resolve(updatedBook);
+}
+
+export async function deleteBook(id: string): Promise<void> {
+    books = books.filter(b => b.id !== id);
+    return Promise.resolve();
+}
