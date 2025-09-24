@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { BookOpen, User, ShieldCheck } from 'lucide-react';
+import { BookOpen, User, ShieldCheck, LogIn } from 'lucide-react';
 import Logo from '@/components/logo';
 import AppFooter from '@/components/app-footer';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function Home() {
   return (
@@ -78,6 +79,35 @@ export default function Home() {
                   </p>
                 </CardContent>
               </Card>
+            </div>
+          </div>
+        </section>
+
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/20">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                <div className="space-y-2">
+                    <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-medium">Informasi Login</div>
+                    <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">Coba Sebagai Pengguna</h2>
+                    <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed">
+                    Gunakan informasi di bawah ini untuk masuk dan menjelajahi perpustakaan digital sebagai pengguna.
+                    </p>
+                </div>
+                <Alert className="max-w-sm text-left">
+                  <LogIn className="h-4 w-4" />
+                  <AlertTitle>Kredensial Pengguna</AlertTitle>
+                  <AlertDescription>
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-1 mt-2">
+                        <span className="font-semibold">Nama Pengguna:</span>
+                        <span className="font-mono bg-muted px-2 py-1 rounded-md">user</span>
+                        <span className="font-semibold">Kata Sandi:</span>
+                        <span className="font-mono bg-muted px-2 py-1 rounded-md">user</span>
+                    </div>
+                  </AlertDescription>
+                </Alert>
+                <Button asChild>
+                    <Link href="/login">Masuk Sekarang</Link>
+                </Button>
             </div>
           </div>
         </section>
