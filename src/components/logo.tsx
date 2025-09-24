@@ -14,11 +14,14 @@ export default function Logo({ className }: { className?: string }) {
       <Image
         src="https://i.imghippo.com/files/q8273vug.png"
         alt="SD NEGERI JULANG Logo"
-        width={80}
-        height={80}
-        className="h-20 w-20"
+        width={120}
+        height={120}
+        className="h-28 w-28"
       />
-      <span>SD NEGERI JULANG</span>
+      <div className="flex flex-col leading-tight">
+        <span className="text-3xl">eLibrary</span>
+        <span>SD NEGERI JULANG</span>
+      </div>
     </Link>
   );
 }
