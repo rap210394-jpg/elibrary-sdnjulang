@@ -1,3 +1,91 @@
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { BookOpen, User, ShieldCheck } from 'lucide-react';
+import Logo from '@/components/logo';
+
 export default function Home() {
-  return <></>;
+  return (
+    <div className="flex flex-col min-h-screen">
+      <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+        <Logo />
+        <Button asChild>
+          <Link href="/login">Login</Link>
+        </Button>
+      </header>
+      <main className="flex-1">
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-accent/50">
+          <div className="container px-4 md:px-6">
+            <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
+              <div className="flex flex-col justify-center space-y-4">
+                <div className="space-y-2">
+                  <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
+                    Welcome to eLibrary Hub
+                  </h1>
+                  <p className="max-w-[600px] text-muted-foreground md:text-xl">
+                    A digital book collection designed for teachers and students. Easily manage, share, and access a world of knowledge.
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2 min-[400px]:flex-row">
+                  <Button asChild size="lg">
+                    <Link href="/login">Get Started</Link>
+                  </Button>
+                </div>
+              </div>
+              <div className="flex items-center justify-center">
+                 <BookOpen className="w-48 h-48 lg:w-72 lg:h-72 text-primary" strokeWidth={1.5} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
+              <div className="space-y-2">
+                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Key Features</div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Everything You Need for a Digital Library</h2>
+                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  eLibrary Hub provides tailored experiences for both administrators and readers, making book management and access seamless and efficient.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-2">
+              <Card className="shadow-lg">
+                <CardHeader className="flex flex-row items-center gap-4">
+                  <div className="bg-primary/20 p-3 rounded-full">
+                    <ShieldCheck className="h-6 w-6 text-primary-foreground" />
+                  </div>
+                  <CardTitle className="font-headline">For Admins</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">
+                    Effortlessly add new books to the collection with a simple form. Upload covers, set categories, and provide direct URLs for reading and downloading.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card className="shadow-lg">
+                <CardHeader className="flex flex-row items-center gap-4">
+                  <div className="bg-primary/20 p-3 rounded-full">
+                    <User className="h-6 w-6 text-primary-foreground" />
+                  </div>
+                  <CardTitle className="font-headline">For Users</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">
+                    Explore the digital library through an interactive grid. Read and download books with a single click, anytime, anywhere.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="bg-muted p-6 md:py-8 w-full">
+        <div className="container mx-auto flex items-center justify-center">
+          <p className="text-xs text-muted-foreground">&copy; 2024 eLibrary Hub. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
 }

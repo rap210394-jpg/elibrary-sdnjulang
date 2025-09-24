@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "sains-menyenangkan",
+      "description": "Fun science book cover",
+      "imageUrl": "https://images.unsplash.com/photo-1642428668784-43cdfca2813e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzY2llbmNlJTIwYm9va3xlbnwwfHx8fDE3NTg2MTQxMTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "science book"
+    },
+    {
+      "id": "petualangan-di-hutan",
+      "description": "Adventure story book cover",
+      "imageUrl": "https://images.unsplash.com/photo-1655885137151-83baed8b8455?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWR2ZW50dXJlJTIwc3Rvcnl8ZW58MHx8fHwxNzU4NjIzMDUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "adventure story"
+    },
+    {
+      "id": "ensiklopedia-dinosaurus",
+      "description": "Dinosaur encyclopedia cover",
+      "imageUrl": "https://images.unsplash.com/photo-1623613253974-77c6064afb22?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkaW5vc2F1ciUyMGVuY3ljbG9wZWRpYXxlbnwwfHx8fDE3NTg2ODcyMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dinosaur encyclopedia"
+    },
+    {
+      "id": "pahlawan-cilik",
+      "description": "Kids hero comic book cover",
+      "imageUrl": "https://images.unsplash.com/photo-1608889175106-86d4a3c66bd5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb21pYyUyMGhlcm98ZW58MHx8fHwxNzU4Njg3MjM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "comic hero"
+    },
+    {
+      "id": "belajar-coding",
+      "description": "Digital book about coding",
+      "imageUrl": "https://images.unsplash.com/photo-1622701361340-7d066c90f59b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkaWdpdGFsJTIwYm9va3xlbnwwfHx8fDE3NTg2NDI3NTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital book"
+    },
+    {
+      "id": "tutorial-animasi",
+      "description": "Video book about animation",
+      "imageUrl": "https://images.unsplash.com/photo-1747572939290-50c62611ee1c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx2aWRlbyUyMHR1dG9yaWFsfGVufDB8fHx8MTc1ODU5MzY0M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "video tutorial"
+    }
+  ]
 }
