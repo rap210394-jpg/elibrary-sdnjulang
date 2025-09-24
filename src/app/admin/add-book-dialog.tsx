@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useActionState, ChangeEvent } from 'react';
 import { useFormStatus } from 'react-dom';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useToast } from '@/hooks/use-toast';
@@ -27,12 +27,12 @@ import { bookCategories, type BookCategory } from '@/lib/types';
 import Image from 'next/image';
 
 const bookFormSchema = z.object({
-  title: z.string().min(1, 'Title is required'),
-  author: z.string().min(1, 'Author is required'),
+  title: z.string().min(1, 'Judul harus diisi'),
+  author: z.string().min(1, 'Penulis harus diisi'),
   year: z.coerce.number().min(1000).max(new Date().getFullYear()),
   category: z.enum(bookCategories),
-  url: z.string().url('Invalid URL'),
-  coverImage: z.string().min(1, 'Cover image is required.'),
+  url: z.string().url('URL tidak valid'),
+  coverImage: z.string().min(1, 'Gambar sampul harus ada.'),
   imageHint: z.string().optional(),
 });
 
@@ -48,7 +48,7 @@ function SubmitButton() {
   const { pending } = useFormStatus();
   return (
     <Button type="submit" disabled={pending}>
-      {pending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Adding Book...</> : 'Add Book'}
+      {pending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Menambahkan...</> : 'Tambah Buku'}
     </Button>
   );
 }
@@ -71,21 +71,21 @@ export default function AddBookDialog() {
       category: 'Lainnya',
       url: '',
       coverImage: '',
-      imageHint: 'book cover',
+      imageHint: 'sampul buku',
     },
   });
 
   const handleAutoCategory = async () => {
     const url = form.getValues('url');
     if (!url) {
-      toast({ variant: 'destructive', title: 'Error', description: 'Please enter a URL first.' });
+      toast({ variant: 'destructive', title: 'Error', description: 'Silakan masukkan URL terlebih dahulu.' });
       return;
     }
     setCategoryLoading(true);
     const result = await getCategoryFromUrlAction(url);
     if (result.category) {
       form.setValue('category', result.category);
-      toast({ title: 'Success', description: `Category set to "${result.category}".` });
+      toast({ title: 'Berhasil', description: `Kategori diatur ke "${result.category}".` });
     } else {
       toast({ variant: 'destructive', title: 'Error', description: result.error });
     }
@@ -96,7 +96,7 @@ export default function AddBookDialog() {
     const title = form.getValues('title');
     const author = form.getValues('author');
     if (!title || !author) {
-        toast({ variant: 'destructive', title: 'Error', description: 'Please enter a title and author first.' });
+        toast({ variant: 'destructive', title: 'Error', description: 'Silakan masukkan judul dan penulis terlebih dahulu.' });
         return;
     }
     setCoverLoading(true);
@@ -105,7 +105,7 @@ export default function AddBookDialog() {
     if (result.coverImageDataUri) {
         setCoverPreview(result.coverImageDataUri);
         form.setValue('coverImage', result.coverImageDataUri);
-        toast({ title: 'Success', description: 'Cover image generated!' });
+        toast({ title: 'Berhasil', description: 'Gambar sampul berhasil dibuat!' });
     } else {
         toast({ variant: 'destructive', title: 'Error', description: result.error });
     }
@@ -127,7 +127,7 @@ export default function AddBookDialog() {
 
   useEffect(() => {
     if (formState.success) {
-      toast({ title: 'Success', description: formState.message });
+      toast({ title: 'Berhasil', description: formState.message });
       setOpen(false);
       form.reset();
       setCoverPreview(null);
@@ -141,36 +141,36 @@ export default function AddBookDialog() {
       <DialogTrigger asChild>
         <Button>
           <PlusCircle className="mr-2 h-4 w-4" />
-          Add New Book
+          Tambah Buku Baru
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px] md:max-w-xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="font-headline">Add a New Book</DialogTitle>
-          <DialogDescription>Fill in the details below to add a new book to the collection.</DialogDescription>
+          <DialogTitle className="font-headline">Tambah Buku Baru</DialogTitle>
+          <DialogDescription>Isi detail di bawah ini untuk menambahkan buku baru ke koleksi.</DialogDescription>
         </DialogHeader>
         <form action={formAction} className="grid gap-4 py-4">
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="title" className="text-right">
-              Title
+              Judul
             </Label>
             <Input id="title" name="title" className="col-span-3" required />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="author" className="text-right">
-              Author
+              Penulis
             </Label>
             <Input id="author" name="author" className="col-span-3" required />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="year" className="text-right">
-              Year
+              Tahun
             </Label>
             <Input id="year" name="year" type="number" defaultValue={new Date().getFullYear()} className="col-span-3" required />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="url" className="text-right">
-              Book URL
+              URL Buku
             </Label>
             <div className="col-span-3 flex gap-2">
                 <Input id="url" name="url" type="url" placeholder="https://" className="flex-grow" required onChange={(e) => form.setValue('url', e.target.value)} />
@@ -181,12 +181,12 @@ export default function AddBookDialog() {
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="category" className="text-right">
-              Category
+              Kategori
             </Label>
             <Controller name="category" control={form.control} render={({ field }) => (
                 <Select onValueChange={field.onChange} value={field.value}>
                     <SelectTrigger className="col-span-3">
-                        <SelectValue placeholder="Select a category" />
+                        <SelectValue placeholder="Pilih kategori" />
                     </SelectTrigger>
                     <SelectContent>
                         {bookCategories.map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
@@ -199,7 +199,7 @@ export default function AddBookDialog() {
           <div className="grid grid-cols-4 items-start gap-4">
             <div className="flex flex-col items-end text-right gap-2 pt-2">
                 <Label htmlFor="coverImage">
-                Cover Image
+                Gambar Sampul
                 </Label>
                 <Button type="button" variant="outline" size="sm" onClick={handleGenerateCover} disabled={coverLoading}>
                     {coverLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <><Wand2 className="h-4 w-4 mr-1" /> AI</>}
@@ -211,7 +211,7 @@ export default function AddBookDialog() {
                 
                 {coverPreview && !coverLoading && (
                     <div className="relative aspect-video w-full">
-                        <Image src={coverPreview} alt="Book cover preview" fill className="rounded-md object-contain border" />
+                        <Image src={coverPreview} alt="Pratinjau sampul buku" fill className="rounded-md object-contain border" />
                     </div>
                 )}
                 
@@ -219,11 +219,11 @@ export default function AddBookDialog() {
                 <Button asChild variant="outline">
                     <Label htmlFor="coverImageUpload" className="cursor-pointer">
                         <Upload className="mr-2 h-4 w-4" />
-                        Upload a file
+                        Unggah file
                     </Label>
                 </Button>
 
-                <p className="text-xs text-muted-foreground">Upload an image or generate one with AI.</p>
+                <p className="text-xs text-muted-foreground">Unggah gambar atau buat dengan AI.</p>
                 {form.formState.errors.coverImage && <p className="text-xs text-destructive">{form.formState.errors.coverImage.message}</p>}
             </div>
           </div>
@@ -232,7 +232,7 @@ export default function AddBookDialog() {
 
           <DialogFooter>
             <DialogClose asChild>
-                <Button type="button" variant="secondary">Cancel</Button>
+                <Button type="button" variant="secondary">Batal</Button>
             </DialogClose>
             <SubmitButton />
           </DialogFooter>
@@ -240,13 +240,4 @@ export default function AddBookDialog() {
       </DialogContent>
     </Dialog>
   );
-}
-
-// Dummy Controller for shadcn Select with RHF
-import * as React from 'react';
-import { useFormContext, Controller as RHFController } from 'react-hook-form';
-
-function Controller({ name, control, render }: any) {
-    const { control: contextControl } = useFormContext() || {};
-    return <RHFController name={name} control={control || contextControl} render={render} />;
 }

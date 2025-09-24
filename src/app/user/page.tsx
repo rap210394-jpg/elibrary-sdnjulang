@@ -30,10 +30,10 @@ export default function UserPage() {
   return (
     <div className="container py-8">
       <div className="flex flex-wrap gap-4 justify-between items-center mb-8">
-        <h1 className="text-3xl md:text-4xl font-bold font-headline">Explore the Library</h1>
+        <h1 className="text-3xl md:text-4xl font-bold font-headline">Jelajahi Perpustakaan</h1>
         <Select onValueChange={setSelectedCategory} defaultValue="Semua">
           <SelectTrigger className="w-full md:w-[240px]">
-            <SelectValue placeholder="Filter by category" />
+            <SelectValue placeholder="Saring berdasarkan kategori" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="Semua">Semua Kategori</SelectItem>
@@ -64,9 +64,9 @@ export default function UserPage() {
             <div className="flex justify-center mb-4">
                 <BookOpenCheck className="h-16 w-16 text-muted-foreground" strokeWidth={1}/>
             </div>
-            <h2 className="text-2xl font-semibold font-headline">No Books Found</h2>
+            <h2 className="text-2xl font-semibold font-headline">Tidak Ada Buku yang Ditemukan</h2>
             <p className="text-muted-foreground mt-2 max-w-md mx-auto">
-              There are no books in this category yet. Try selecting another one!
+              Belum ada buku dalam kategori ini. Coba pilih kategori lain!
             </p>
         </div>
       )}

@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 export const metadata: Metadata = {
   title: 'eLibrary SD NEGERI JULANG',
   description:
-    'Your digital book collection for learning and fun at SD NEGERI JULANG.',
+    'Koleksi buku digital untuk belajar dan bersenang-senang di SD NEGERI JULANG.',
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

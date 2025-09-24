@@ -10,7 +10,7 @@ export default function Home() {
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
         <Logo />
         <Button asChild>
-          <Link href="/login">Login</Link>
+          <Link href="/login">Masuk</Link>
         </Button>
       </header>
       <main className="flex-1">
@@ -20,15 +20,15 @@ export default function Home() {
               <div className="flex flex-col justify-center space-y-4">
                 <div className="space-y-2">
                   <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
-                    Welcome to eLibrary SD NEGERI JULANG
+                    Selamat Datang di eLibrary SD NEGERI JULANG
                   </h1>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    A digital book collection designed for teachers and students. Easily manage, share, and access a world of knowledge.
+                    Koleksi buku digital yang dirancang untuk guru dan siswa. Kelola, bagikan, dan akses dunia pengetahuan dengan mudah.
                   </p>
                 </div>
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
                   <Button asChild size="lg">
-                    <Link href="/login">Get Started</Link>
+                    <Link href="/login">Mulai</Link>
                   </Button>
                 </div>
               </div>
@@ -43,10 +43,10 @@ export default function Home() {
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
               <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Key Features</div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Everything You Need for a Digital Library</h2>
+                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Fitur Utama</div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Semua yang Anda Butuhkan untuk Perpustakaan Digital</h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  Our eLibrary provides tailored experiences for both administrators and readers, making book management and access seamless and efficient.
+                  eLibrary kami menyediakan pengalaman yang disesuaikan untuk admin dan pembaca, membuat manajemen dan akses buku menjadi lancar dan efisien.
                 </p>
               </div>
             </div>
@@ -56,11 +56,11 @@ export default function Home() {
                   <div className="bg-primary/20 p-3 rounded-full">
                     <ShieldCheck className="h-6 w-6 text-primary-foreground" />
                   </div>
-                  <CardTitle className="font-headline">For Admins</CardTitle>
+                  <CardTitle className="font-headline">Untuk Admin</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">
-                    Effortlessly add new books to the collection with a simple form. Upload covers, set categories, and provide direct URLs for reading and downloading.
+                    Tambahkan buku baru ke koleksi dengan mudah menggunakan formulir sederhana. Unggah sampul, atur kategori, dan sediakan URL langsung untuk membaca dan mengunduh.
                   </p>
                 </CardContent>
               </Card>
@@ -69,11 +69,11 @@ export default function Home() {
                   <div className="bg-primary/20 p-3 rounded-full">
                     <User className="h-6 w-6 text-primary-foreground" />
                   </div>
-                  <CardTitle className="font-headline">For Users</CardTitle>
+                  <CardTitle className="font-headline">Untuk Pengguna</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">
-                    Explore the digital library through an interactive grid. Read and download books with a single click, anytime, anywhere.
+                    Jelajahi perpustakaan digital melalui tampilan grid yang interaktif. Baca dan unduh buku dengan sekali klik, kapan saja, di mana saja.
                   </p>
                 </CardContent>
               </Card>
@@ -83,7 +83,7 @@ export default function Home() {
       </main>
       <footer className="bg-muted p-6 md:py-8 w-full">
         <div className="container mx-auto flex items-center justify-center">
-          <p className="text-xs text-muted-foreground">&copy; 2024 SD NEGERI JULANG. All rights reserved.</p>
+          <p className="text-xs text-muted-foreground">&copy; 2024 SD NEGERI JULANG. Hak cipta dilindungi.</p>
         </div>
       </footer>
     </div>

@@ -17,7 +17,7 @@ export default function BookCard({ book, isUserView = false }: BookCardProps) {
         <div className="aspect-[2/3] relative w-full">
           <Image
             src={book.coverImage}
-            alt={`Cover of ${book.title}`}
+            alt={`Sampul ${book.title}`}
             fill
             className="object-cover"
             data-ai-hint={book.imageHint}
@@ -33,7 +33,7 @@ export default function BookCard({ book, isUserView = false }: BookCardProps) {
         <span className="text-xs text-muted-foreground">{book.year}</span>
         {isUserView && (
            <div className="flex items-center text-sm text-primary/80">
-             Read/Download <ExternalLink className="ml-2 h-4 w-4" />
+             Baca/Unduh <ExternalLink className="ml-2 h-4 w-4" />
            </div>
         )}
       </CardFooter>

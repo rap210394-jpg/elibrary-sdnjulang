@@ -28,12 +28,12 @@ import Image from 'next/image';
 
 const bookFormSchema = z.object({
   id: z.string(),
-  title: z.string().min(1, 'Title is required'),
-  author: z.string().min(1, 'Author is required'),
+  title: z.string().min(1, 'Judul harus diisi'),
+  author: z.string().min(1, 'Penulis harus diisi'),
   year: z.coerce.number().min(1000).max(new Date().getFullYear()),
   category: z.enum(bookCategories),
-  url: z.string().url('Invalid URL'),
-  coverImage: z.string().min(1, 'Cover image is required.'),
+  url: z.string().url('URL tidak valid'),
+  coverImage: z.string().min(1, 'Gambar sampul harus ada.'),
   imageHint: z.string().optional(),
 });
 
@@ -49,7 +49,7 @@ function SubmitButton() {
   const { pending } = useFormStatus();
   return (
     <Button type="submit" disabled={pending}>
-      {pending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Saving...</> : 'Save Changes'}
+      {pending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Menyimpan...</> : 'Simpan Perubahan'}
     </Button>
   );
 }
@@ -73,14 +73,14 @@ export default function EditBookDialog({ book }: { book: Book }) {
   const handleAutoCategory = async () => {
     const url = form.getValues('url');
     if (!url) {
-      toast({ variant: 'destructive', title: 'Error', description: 'Please enter a URL first.' });
+      toast({ variant: 'destructive', title: 'Error', description: 'Silakan masukkan URL terlebih dahulu.' });
       return;
     }
     setCategoryLoading(true);
     const result = await getCategoryFromUrlAction(url);
     if (result.category) {
       form.setValue('category', result.category);
-      toast({ title: 'Success', description: `Category set to "${result.category}".` });
+      toast({ title: 'Berhasil', description: `Kategori diatur ke "${result.category}".` });
     } else {
       toast({ variant: 'destructive', title: 'Error', description: result.error });
     }
@@ -91,7 +91,7 @@ export default function EditBookDialog({ book }: { book: Book }) {
     const title = form.getValues('title');
     const author = form.getValues('author');
     if (!title || !author) {
-        toast({ variant: 'destructive', title: 'Error', description: 'Please enter a title and author first.' });
+        toast({ variant: 'destructive', title: 'Error', description: 'Silakan masukkan judul dan penulis terlebih dahulu.' });
         return;
     }
     setCoverLoading(true);
@@ -100,7 +100,7 @@ export default function EditBookDialog({ book }: { book: Book }) {
     if (result.coverImageDataUri) {
         setCoverPreview(result.coverImageDataUri);
         form.setValue('coverImage', result.coverImageDataUri);
-        toast({ title: 'Success', description: 'Cover image generated!' });
+        toast({ title: 'Berhasil', description: 'Gambar sampul berhasil dibuat!' });
     } else {
         toast({ variant: 'destructive', title: 'Error', description: result.error });
     }
@@ -122,9 +122,9 @@ export default function EditBookDialog({ book }: { book: Book }) {
 
   useEffect(() => {
     if (formState.success) {
-      toast({ title: 'Success', description: formState.message });
+      toast({ title: 'Berhasil', description: formState.message });
       setOpen(false);
-    } else if (formState.message && !formState.success && formState.message !== "Validation failed. Please check your inputs.") {
+    } else if (formState.message && !formState.success && formState.message !== "Validasi gagal. Silakan periksa inputan Anda.") {
       toast({ variant: 'destructive', title: 'Error', description: formState.message });
     }
   }, [formState, toast]);
@@ -139,32 +139,32 @@ export default function EditBookDialog({ book }: { book: Book }) {
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px] md:max-w-xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="font-headline">Edit Book</DialogTitle>
-          <DialogDescription>Update the details for "{book.title}".</DialogDescription>
+          <DialogTitle className="font-headline">Edit Buku</DialogTitle>
+          <DialogDescription>Perbarui detail untuk "{book.title}".</DialogDescription>
         </DialogHeader>
         <form action={formAction} className="grid gap-4 py-4">
           <input type="hidden" {...form.register('id')} />
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="title" className="text-right">
-              Title
+              Judul
             </Label>
             <Input id="title" {...form.register('title')} className="col-span-3" />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="author" className="text-right">
-              Author
+              Penulis
             </Label>
             <Input id="author" {...form.register('author')} className="col-span-3" />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="year" className="text-right">
-              Year
+              Tahun
             </Label>
             <Input id="year" type="number" {...form.register('year')} className="col-span-3" />
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="url" className="text-right">
-              Book URL
+              URL Buku
             </Label>
             <div className="col-span-3 flex gap-2">
                 <Input id="url" type="url" {...form.register('url')} placeholder="https://" className="flex-grow" />
@@ -175,7 +175,7 @@ export default function EditBookDialog({ book }: { book: Book }) {
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="category" className="text-right">
-              Category
+              Kategori
             </Label>
              <Controller
                 name="category"
@@ -183,7 +183,7 @@ export default function EditBookDialog({ book }: { book: Book }) {
                 render={({ field }) => (
                     <Select onValueChange={field.onChange} value={field.value}>
                         <SelectTrigger className="col-span-3">
-                            <SelectValue placeholder="Select a category" />
+                            <SelectValue placeholder="Pilih kategori" />
                         </SelectTrigger>
                         <SelectContent>
                             {bookCategories.map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
@@ -196,7 +196,7 @@ export default function EditBookDialog({ book }: { book: Book }) {
           <div className="grid grid-cols-4 items-start gap-4">
             <div className="flex flex-col items-end text-right gap-2 pt-2">
                 <Label htmlFor="coverImage">
-                Cover Image
+                Gambar Sampul
                 </Label>
                 <Button type="button" variant="outline" size="sm" onClick={handleGenerateCover} disabled={coverLoading}>
                     {coverLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <><Wand2 className="h-4 w-4 mr-1" /> AI</>}
@@ -208,7 +208,7 @@ export default function EditBookDialog({ book }: { book: Book }) {
                 
                 {coverPreview && !coverLoading && (
                     <div className="relative aspect-video w-full">
-                        <Image src={coverPreview} alt="Book cover preview" fill className="rounded-md object-contain border" />
+                        <Image src={coverPreview} alt="Pratinjau sampul buku" fill className="rounded-md object-contain border" />
                     </div>
                 )}
                 
@@ -216,11 +216,11 @@ export default function EditBookDialog({ book }: { book: Book }) {
                 <Button asChild variant="outline">
                     <Label htmlFor="coverImageUpload" className="cursor-pointer">
                         <Upload className="mr-2 h-4 w-4" />
-                        Upload a file
+                        Unggah file
                     </Label>
                 </Button>
 
-                <p className="text-xs text-muted-foreground">Upload an image or generate one with AI.</p>
+                <p className="text-xs text-muted-foreground">Unggah gambar atau buat dengan AI.</p>
                 {form.formState.errors.coverImage && <p className="text-xs text-destructive">{form.formState.errors.coverImage.message}</p>}
             </div>
           </div>
@@ -229,7 +229,7 @@ export default function EditBookDialog({ book }: { book: Book }) {
 
           <DialogFooter>
             <DialogClose asChild>
-                <Button type="button" variant="secondary">Cancel</Button>
+                <Button type="button" variant="secondary">Batal</Button>
             </DialogClose>
             <SubmitButton />
           </DialogFooter>

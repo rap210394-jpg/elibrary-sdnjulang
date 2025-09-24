@@ -17,10 +17,10 @@ export default function LoginPage() {
         <CardHeader className="text-center flex flex-col items-center">
           <Logo layout="vertical" />
           <CardTitle className="text-2xl font-bold font-headline pt-6">
-            Welcome Back
+            Selamat Datang Kembali
           </CardTitle>
           <CardDescription>
-            Enter your credentials to access your account
+            Masukkan kredensial Anda untuk mengakses akun
           </CardDescription>
         </CardHeader>
         <CardContent>

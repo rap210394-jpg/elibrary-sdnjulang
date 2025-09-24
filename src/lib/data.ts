@@ -10,7 +10,7 @@ let books: Book[] = [
     category: 'Pelajaran',
     coverImage: 'https://picsum.photos/seed/sains/400/600',
     url: 'https://example.com/sains-menyenangkan',
-    imageHint: 'science book'
+    imageHint: 'buku sains'
   },
   {
     id: 'petualangan-di-hutan-ajaib',
@@ -20,7 +20,7 @@ let books: Book[] = [
     category: 'Cerita',
     coverImage: 'https://picsum.photos/seed/hutan/400/600',
     url: 'https://example.com/petualangan-di-hutan-ajaib',
-    imageHint: 'adventure story'
+    imageHint: 'cerita petualangan'
   },
   {
     id: 'ensiklopedia-dinosaurus-lengkap',
@@ -30,7 +30,7 @@ let books: Book[] = [
     category: 'Ensiklopedia',
     coverImage: 'https://picsum.photos/seed/dino/400/600',
     url: 'https://example.com/ensiklopedia-dinosaurus-lengkap',
-    imageHint: 'dinosaur encyclopedia'
+    imageHint: 'ensiklopedia dinosaurus'
   },
   {
     id: 'pahlawan-cilik-melawan-monster',
@@ -40,7 +40,7 @@ let books: Book[] = [
     category: 'Komik',
     coverImage: 'https://picsum.photos/seed/hero/400/600',
     url: 'https://example.com/pahlawan-cilik-melawan-monster',
-    imageHint: 'comic hero'
+    imageHint: 'komik pahlawan'
   },
   {
     id: 'dasar-dasar-pemrograman-untuk-anak',
@@ -50,7 +50,7 @@ let books: Book[] = [
     category: 'Buku Digital',
     coverImage: 'https://picsum.photos/seed/coding/400/600',
     url: 'https://example.com/dasar-dasar-pemrograman-untuk-anak',
-    imageHint: 'digital book'
+    imageHint: 'buku digital'
   },
   {
     id: 'tutorial-membuat-animasi-3d',
@@ -60,7 +60,7 @@ let books: Book[] = [
     category: 'Buku Video',
     coverImage: 'https://picsum.photos/seed/animasi/400/600',
     url: 'https://example.com/tutorial-membuat-animasi-3d',
-    imageHint: 'video tutorial'
+    imageHint: 'tutorial video'
   },
 ];
 

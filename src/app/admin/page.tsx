@@ -30,14 +30,14 @@ export default function AdminPage() {
   return (
     <div className="container py-8">
       <div className="flex flex-wrap gap-4 justify-between items-center mb-8">
-        <h1 className="text-3xl md:text-4xl font-bold font-headline">Manage Collection</h1>
+        <h1 className="text-3xl md:text-4xl font-bold font-headline">Kelola Koleksi</h1>
         <AddBookDialog />
       </div>
 
       <div className="mb-8 flex justify-end">
         <Select onValueChange={setSelectedCategory} defaultValue="Semua">
           <SelectTrigger className="w-full md:w-[240px]">
-            <SelectValue placeholder="Filter by category" />
+            <SelectValue placeholder="Saring berdasarkan kategori" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="Semua">Semua Kategori</SelectItem>
@@ -66,8 +66,8 @@ export default function AdminPage() {
         </div>
       ) : (
         <div className="text-center py-16 border-2 border-dashed rounded-lg">
-            <h2 className="text-xl font-semibold">No Books Found</h2>
-            <p className="text-muted-foreground mt-2">No books match the selected category.</p>
+            <h2 className="text-xl font-semibold">Tidak Ada Buku yang Ditemukan</h2>
+            <p className="text-muted-foreground mt-2">Tidak ada buku yang cocok dengan kategori yang dipilih.</p>
         </div>
       )}
     </div>

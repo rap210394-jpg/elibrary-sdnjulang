@@ -33,7 +33,7 @@ export default function DeleteBookDialog({ bookId, bookTitle }: { bookId: string
       });
     } else {
       toast({
-        title: 'Success',
+        title: 'Berhasil',
         description: result.message,
       });
       setOpen(false);
@@ -46,20 +46,20 @@ export default function DeleteBookDialog({ bookId, bookTitle }: { bookId: string
       <AlertDialogTrigger asChild>
         <Button variant="destructive" size="sm" className="w-full justify-start text-red-500 hover:text-red-500 hover:bg-red-500/10">
           <Trash2 className="mr-2 h-4 w-4" />
-          Delete
+          Hapus
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+          <AlertDialogTitle>Apakah Anda benar-benar yakin?</AlertDialogTitle>
           <AlertDialogDescription>
-            This action cannot be undone. This will permanently delete the book "{bookTitle}" from the library.
+            Tindakan ini tidak dapat dibatalkan. Ini akan menghapus buku "{bookTitle}" secara permanen dari perpustakaan.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={loading}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={loading}>Batal</AlertDialogCancel>
           <AlertDialogAction onClick={handleDelete} disabled={loading} className="bg-destructive hover:bg-destructive/90">
-            {loading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Deleting...</> : 'Delete'}
+            {loading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Menghapus...</> : 'Hapus'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

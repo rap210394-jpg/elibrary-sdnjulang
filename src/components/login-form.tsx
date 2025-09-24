@@ -23,17 +23,17 @@ export default function LoginForm() {
     setTimeout(() => {
       if (username === 'admin' && password === 'admin') {
         localStorage.setItem('userRole', 'admin');
-        toast({ title: 'Success', description: 'Logged in as admin.' });
+        toast({ title: 'Berhasil', description: 'Masuk sebagai admin.' });
         router.push('/admin');
       } else if (username === 'user' && password === 'user') {
         localStorage.setItem('userRole', 'user');
-        toast({ title: 'Success', description: 'Logged in as user.' });
+        toast({ title: 'Berhasil', description: 'Masuk sebagai pengguna.' });
         router.push('/user');
       } else {
         toast({
           variant: 'destructive',
-          title: 'Login Failed',
-          description: 'Invalid username or password.',
+          title: 'Gagal Masuk',
+          description: 'Nama pengguna atau kata sandi tidak valid.',
         });
         setLoading(false);
       }
@@ -43,13 +43,13 @@ export default function LoginForm() {
   return (
     <form onSubmit={handleLogin} className="space-y-4">
       <div className="space-y-2">
-        <Label htmlFor="username">Username</Label>
+        <Label htmlFor="username">Nama Pengguna</Label>
         <div className="relative">
           <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             id="username"
             type="text"
-            placeholder="admin or user"
+            placeholder="admin atau user"
             required
             value={username}
             onChange={(e) => setUsername(e.target.value)}
@@ -58,13 +58,13 @@ export default function LoginForm() {
         </div>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="password">Password</Label>
+        <Label htmlFor="password">Kata Sandi</Label>
         <div className="relative">
           <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             id="password"
             type="password"
-            placeholder="admin or user"
+            placeholder="admin atau user"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -73,7 +73,7 @@ export default function LoginForm() {
         </div>
       </div>
       <Button type="submit" className="w-full" disabled={loading}>
-        {loading ? 'Logging in...' : 'Login'}
+        {loading ? 'Masuk...' : 'Masuk'}
       </Button>
     </form>
   );
