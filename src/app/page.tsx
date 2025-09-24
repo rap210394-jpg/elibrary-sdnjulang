@@ -20,7 +20,7 @@ export default function Home() {
               <div className="flex flex-col justify-center space-y-4">
                 <div className="space-y-2">
                   <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
-                    Welcome to eLibrary Hub
+                    Welcome to eLibrary SD NEGERI JULANG
                   </h1>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl">
                     A digital book collection designed for teachers and students. Easily manage, share, and access a world of knowledge.
@@ -46,7 +46,7 @@ export default function Home() {
                 <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Key Features</div>
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Everything You Need for a Digital Library</h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  eLibrary Hub provides tailored experiences for both administrators and readers, making book management and access seamless and efficient.
+                  Our eLibrary provides tailored experiences for both administrators and readers, making book management and access seamless and efficient.
                 </p>
               </div>
             </div>
@@ -83,7 +83,7 @@ export default function Home() {
       </main>
       <footer className="bg-muted p-6 md:py-8 w-full">
         <div className="container mx-auto flex items-center justify-center">
-          <p className="text-xs text-muted-foreground">&copy; 2024 eLibrary Hub. All rights reserved.</p>
+          <p className="text-xs text-muted-foreground">&copy; 2024 SD NEGERI JULANG. All rights reserved.</p>
         </div>
       </footer>
     </div>
