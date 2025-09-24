@@ -20,12 +20,10 @@ export default function LoginPage() {
     <div className="flex min-h-screen flex-col bg-accent/50">
         <div className="flex flex-1 flex-col items-center justify-center p-4">
             <div className="w-full sm:max-w-sm">
-                <CardHeader className="text-center flex flex-col items-center">
-                    <Logo layout="vertical" />
-                </CardHeader>
                 <Card className="w-full shadow-2xl">
-                    <CardHeader className="text-center">
-                        <CardTitle className="text-2xl font-bold font-headline">
+                    <CardHeader className="text-center items-center">
+                        <Logo layout="vertical" />
+                        <CardTitle className="text-2xl font-bold font-headline pt-6">
                             Selamat Datang Kembali
                         </CardTitle>
                         <CardDescription>
