@@ -13,7 +13,7 @@ export default function Logo({
     <Link
       href="/"
       className={cn(
-        'flex items-center gap-4 text-xl font-bold font-headline',
+        'flex items-center gap-2 text-xl font-bold font-headline',
         {
           'flex-row': layout === 'horizontal',
           'flex-col text-center': layout === 'vertical',
