@@ -6,7 +6,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { KeyRound, User } from 'lucide-react';
+import { KeyRound, User, Info } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function LoginForm() {
   const [username, setUsername] = useState('');
@@ -64,7 +65,7 @@ export default function LoginForm() {
           <Input
             id="password"
             type="password"
-            placeholder="admin atau user"
+            placeholder="*****"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -72,6 +73,13 @@ export default function LoginForm() {
           />
         </div>
       </div>
+       <Alert>
+          <Info className="h-4 w-4" />
+          <AlertTitle>Info Pengguna</AlertTitle>
+          <AlertDescription>
+            Gunakan <b>user</b> untuk nama pengguna dan <b>user</b> untuk kata sandi.
+          </AlertDescription>
+        </Alert>
       <Button type="submit" className="w-full" disabled={loading}>
         {loading ? 'Masuk...' : 'Masuk'}
       </Button>
