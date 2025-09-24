@@ -22,7 +22,7 @@ export default function LoginPage() {
             <Card className="w-full sm:max-w-sm shadow-2xl">
                 <CardHeader className="text-center flex flex-col items-center">
                 <Logo layout="vertical" />
-                <CardTitle className="text-2xl font-bold font-headline pt-6">
+                <CardTitle className="text-2xl font-bold font-headline">
                     Selamat Datang Kembali
                 </CardTitle>
                 <CardDescription>
