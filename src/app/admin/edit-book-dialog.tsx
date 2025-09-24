@@ -54,7 +54,7 @@ function SubmitButton() {
   );
 }
 
-export default function EditBookDialog({ book }: { book: Book }) {
+export default function EditBookDialog({ book, onBookUpdated }: { book: Book, onBookUpdated: () => void }) {
   const [open, setOpen] = useState(false);
   const [formState, formAction] = useActionState(updateBookAction, initialState);
   const { toast } = useToast();
@@ -123,16 +123,17 @@ export default function EditBookDialog({ book }: { book: Book }) {
   useEffect(() => {
     if (formState.success) {
       toast({ title: 'Berhasil', description: formState.message });
+      onBookUpdated();
       setOpen(false);
     } else if (formState.message && !formState.success && formState.message !== "Validasi gagal. Silakan periksa inputan Anda.") {
       toast({ variant: 'destructive', title: 'Error', description: formState.message });
     }
-  }, [formState, toast]);
+  }, [formState, toast, onBookUpdated]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="w-full justify-start">
+        <Button variant="outline" size="sm" className="w-full justify-start p-2">
             <Pencil className="mr-2 h-4 w-4" />
             Edit
         </Button>
@@ -212,9 +213,9 @@ export default function EditBookDialog({ book }: { book: Book }) {
                     </div>
                 )}
                 
-                <Input id="coverImageUpload" type="file" accept="image/*" onChange={handleFileChange} className="sr-only" />
+                <Input id="coverImageUpload-edit" type="file" accept="image/*" onChange={handleFileChange} className="sr-only" />
                 <Button asChild variant="outline">
-                    <Label htmlFor="coverImageUpload" className="cursor-pointer">
+                    <Label htmlFor="coverImageUpload-edit" className="cursor-pointer">
                         <Upload className="mr-2 h-4 w-4" />
                         Unggah file
                     </Label>

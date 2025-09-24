@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Trash2, Loader2 } from 'lucide-react';
 
-export default function DeleteBookDialog({ bookId, bookTitle }: { bookId: string; bookTitle: string; }) {
+export default function DeleteBookDialog({ bookId, bookTitle, onBookDeleted }: { bookId: string; bookTitle: string; onBookDeleted: () => void; }) {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
@@ -36,6 +36,7 @@ export default function DeleteBookDialog({ bookId, bookTitle }: { bookId: string
         title: 'Berhasil',
         description: result.message,
       });
+      onBookDeleted();
       setOpen(false);
     }
     setLoading(false);
@@ -44,7 +45,7 @@ export default function DeleteBookDialog({ bookId, bookTitle }: { bookId: string
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
-        <Button variant="destructive" size="sm" className="w-full justify-start text-red-500 hover:text-red-500 hover:bg-red-500/10">
+        <Button variant="destructive" size="sm" className="w-full justify-start text-red-500 hover:text-red-500 hover:bg-red-500/10 p-2">
           <Trash2 className="mr-2 h-4 w-4" />
           Hapus
         </Button>

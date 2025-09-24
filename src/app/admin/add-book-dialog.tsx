@@ -53,7 +53,7 @@ function SubmitButton() {
   );
 }
 
-export default function AddBookDialog() {
+export default function AddBookDialog({ onBookAdded }: { onBookAdded: () => void }) {
   const [open, setOpen] = useState(false);
   const [formState, formAction] = useActionState(createBookAction, initialState);
   const { toast } = useToast();
@@ -128,13 +128,14 @@ export default function AddBookDialog() {
   useEffect(() => {
     if (formState.success) {
       toast({ title: 'Berhasil', description: formState.message });
+      onBookAdded();
       setOpen(false);
       form.reset();
       setCoverPreview(null);
     } else if (formState.message && !formState.success) {
       toast({ variant: 'destructive', title: 'Error', description: formState.message });
     }
-  }, [formState, toast, form]);
+  }, [formState, toast, form, onBookAdded]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>

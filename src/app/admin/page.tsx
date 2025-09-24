@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import { getBooks } from '@/lib/data';
 import AddBookDialog from './add-book-dialog';
 import AdminBookCard from './admin-book-card';
@@ -13,12 +13,18 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('Semua');
 
-  useEffect(() => {
+  const fetchBooks = useCallback(() => {
+    setLoading(true);
     getBooks().then(data => {
       setBooks(data);
       setLoading(false);
     });
   }, []);
+
+  useEffect(() => {
+    fetchBooks();
+  }, [fetchBooks]);
+
 
   const filteredBooks = useMemo(() => {
     if (selectedCategory === 'Semua') {
@@ -31,7 +37,7 @@ export default function AdminPage() {
     <div className="container py-8">
       <div className="flex flex-wrap gap-4 justify-between items-center mb-8">
         <h1 className="text-3xl md:text-4xl font-bold font-headline">Kelola Koleksi</h1>
-        <AddBookDialog />
+        <AddBookDialog onBookAdded={fetchBooks} />
       </div>
 
       <div className="mb-8 flex justify-end">
@@ -61,7 +67,7 @@ export default function AdminPage() {
       ) : filteredBooks.length > 0 ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
           {filteredBooks.map((book) => (
-            <AdminBookCard key={book.id} book={book} />
+            <AdminBookCard key={book.id} book={book} onBookDeleted={fetchBooks} onBookUpdated={fetchBooks}/>
           ))}
         </div>
       ) : (

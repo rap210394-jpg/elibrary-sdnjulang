@@ -14,7 +14,7 @@ import type { Book } from '@/lib/types';
 import EditBookDialog from './edit-book-dialog';
 import DeleteBookDialog from './delete-book-dialog';
 
-export default function AdminBookCard({ book }: { book: Book }) {
+export default function AdminBookCard({ book, onBookDeleted, onBookUpdated }: { book: Book, onBookDeleted: () => void, onBookUpdated: () => void }) {
   return (
     <div className="relative group">
       <BookCard book={book} />
@@ -31,11 +31,11 @@ export default function AdminBookCard({ book }: { book: Book }) {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
              <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                <EditBookDialog book={book} />
+                <EditBookDialog book={book} onBookUpdated={onBookUpdated} />
              </DropdownMenuItem>
              <DropdownMenuSeparator />
              <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="p-0">
-                <DeleteBookDialog bookId={book.id} bookTitle={book.title} />
+                <DeleteBookDialog bookId={book.id} bookTitle={book.title} onBookDeleted={onBookDeleted} />
              </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
