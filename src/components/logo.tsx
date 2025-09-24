@@ -16,7 +16,7 @@ export default function Logo({
         'flex items-center text-xl font-bold font-headline',
         {
           'flex-row gap-4': layout === 'horizontal',
-          'flex-col text-center gap-2': layout === 'vertical',
+          'flex-col text-center gap-0': layout === 'vertical',
         },
         className
       )}

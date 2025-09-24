@@ -19,7 +19,7 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col bg-accent/50">
         <div className="flex flex-1 flex-col items-center justify-center p-4">
-            <Card className="w-full max-w-sm shadow-2xl">
+            <Card className="w-full sm:max-w-sm shadow-2xl">
                 <CardHeader className="text-center flex flex-col items-center">
                 <Logo layout="vertical" />
                 <CardTitle className="text-2xl font-bold font-headline pt-6">
