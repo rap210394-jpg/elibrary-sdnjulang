@@ -1,12 +1,31 @@
+'use client';
+
+import { useState, useMemo } from 'react';
 import { getBooks } from '@/lib/data';
-import BookCard from '@/components/book-card';
 import AddBookDialog from './add-book-dialog';
 import AdminBookCard from './admin-book-card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { bookCategories, type Book } from '@/lib/types';
+import { Skeleton } from '@/components/ui/skeleton';
 
-export const dynamic = 'force-dynamic';
+export default function AdminPage() {
+  const [books, setBooks] = useState<Book[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedCategory, setSelectedCategory] = useState('Semua');
 
-export default async function AdminPage() {
-  const books = await getBooks();
+  useState(() => {
+    getBooks().then(data => {
+      setBooks(data);
+      setLoading(false);
+    });
+  });
+
+  const filteredBooks = useMemo(() => {
+    if (selectedCategory === 'Semua') {
+      return books;
+    }
+    return books.filter(book => book.category === selectedCategory);
+  }, [books, selectedCategory]);
 
   return (
     <div className="container py-8">
@@ -15,16 +34,40 @@ export default async function AdminPage() {
         <AddBookDialog />
       </div>
 
-      {books.length > 0 ? (
+      <div className="mb-8 flex justify-end">
+        <Select onValueChange={setSelectedCategory} defaultValue="Semua">
+          <SelectTrigger className="w-full md:w-[240px]">
+            <SelectValue placeholder="Filter by category" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="Semua">Semua Kategori</SelectItem>
+            {bookCategories.map(cat => (
+              <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      {loading ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
-          {books.map((book) => (
+          {[...Array(6)].map((_, i) => (
+              <div key={i} className="space-y-2">
+                  <Skeleton className="h-[250px] w-full" />
+                  <Skeleton className="h-4 w-3/4" />
+                  <Skeleton className="h-4 w-1/2" />
+              </div>
+          ))}
+        </div>
+      ) : filteredBooks.length > 0 ? (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
+          {filteredBooks.map((book) => (
             <AdminBookCard key={book.id} book={book} />
           ))}
         </div>
       ) : (
         <div className="text-center py-16 border-2 border-dashed rounded-lg">
-            <h2 className="text-xl font-semibold">No Books Yet</h2>
-            <p className="text-muted-foreground mt-2">Click "Add New Book" to start building your collection.</p>
+            <h2 className="text-xl font-semibold">No Books Found</h2>
+            <p className="text-muted-foreground mt-2">No books match the selected category.</p>
         </div>
       )}
     </div>
