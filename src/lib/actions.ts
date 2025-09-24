@@ -50,6 +50,7 @@ export async function createBookAction(prevState: FormState, formData: FormData)
     revalidatePath('/user');
     return { message: 'Buku berhasil ditambahkan!', success: true };
   } catch (error) {
+    console.error(error);
     return { message: 'Gagal menambahkan buku. Silakan coba lagi.', success: false };
   }
 }
@@ -84,6 +85,7 @@ export async function updateBookAction(prevState: FormState, formData: FormData)
     revalidatePath('/user');
     return { message: 'Buku berhasil diperbarui!', success: true };
   } catch (error) {
+    console.error(error);
     return { message: 'Gagal memperbarui buku. Silakan coba lagi.', success: false };
   }
 }
@@ -98,6 +100,7 @@ export async function deleteBookAction(id: string) {
         revalidatePath('/user');
         return { message: 'Buku berhasil dihapus.' };
     } catch (error) {
+        console.error(error);
         return { error: 'Gagal menghapus buku.' };
     }
 }
@@ -111,6 +114,7 @@ export async function getCategoryFromUrlAction(url: string) {
     const result = await autoCategoryFromURL({ url });
     return { category: result.category };
   } catch (e) {
+    console.error(e);
     return { error: 'Tidak dapat menentukan kategori dari URL.' };
   }
 }
@@ -123,6 +127,7 @@ export async function generateCoverAction(title: string, author: string) {
     const result = await generateBookCover({ title, author });
     return { coverImageDataUri: result.coverImageDataUri };
   } catch (e) {
+    console.error(e);
     return { error: 'Gagal membuat sampul buku.' };
   }
 }
