@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useState, useEffect, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -56,7 +56,7 @@ function SubmitButton() {
 
 export default function AddBookDialog() {
   const [open, setOpen] = useState(false);
-  const [formState, formAction] = useFormState(createBookAction, initialState);
+  const [formState, formAction] = useActionState(createBookAction, initialState);
   const { toast } = useToast();
   
   const [categoryLoading, setCategoryLoading] = useState(false);
