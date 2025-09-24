@@ -24,9 +24,9 @@ export default function Logo({
       <Image
         src="https://i.imghippo.com/files/q8273vug.png"
         alt="SD NEGERI JULANG Logo"
-        width={100}
-        height={100}
-        className="h-24 w-24"
+        width={150}
+        height={150}
+        className={cn('h-24 w-24', layout === 'vertical' && 'h-32 w-32')}
       />
       <div className="flex flex-col leading-tight">
         <span className="text-2xl">eLibrary</span>
