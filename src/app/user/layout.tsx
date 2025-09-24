@@ -1,3 +1,4 @@
+import AppFooter from '@/components/app-footer';
 import AppHeader from '@/components/app-header';
 import AuthGuard from '@/components/auth-guard';
 
@@ -9,6 +10,7 @@ export default function UserLayout({ children }: { children: React.ReactNode }) 
         <main className="flex-1">
             {children}
         </main>
+        <AppFooter />
       </div>
     </AuthGuard>
   );

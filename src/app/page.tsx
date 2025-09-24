@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { BookOpen, User, ShieldCheck } from 'lucide-react';
 import Logo from '@/components/logo';
+import AppFooter from '@/components/app-footer';
 
 export default function Home() {
   return (
@@ -81,11 +82,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="bg-muted p-6 md:py-8 w-full">
-        <div className="container mx-auto flex items-center justify-center">
-          <p className="text-xs text-muted-foreground">© 2025 eLibrary SDN Julang by Rizki Aditya Pratama. All rights reserved</p>
-        </div>
-      </footer>
+      <AppFooter />
     </div>
   );
 }
