@@ -83,7 +83,7 @@ export default function Home() {
       </main>
       <footer className="bg-muted p-6 md:py-8 w-full">
         <div className="container mx-auto flex items-center justify-center">
-          <p className="text-xs text-muted-foreground">&copy; 2024 SD NEGERI JULANG. Hak cipta dilindungi.</p>
+          <p className="text-xs text-muted-foreground">© 2025 eLibrary SDN Julang by Rizki Aditya Pratama. All rights reserved</p>
         </div>
       </footer>
     </div>
