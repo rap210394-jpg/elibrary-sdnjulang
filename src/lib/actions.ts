@@ -14,7 +14,7 @@ const BookSchema = z.object({
   year: z.coerce.number().int().min(1000, 'Invalid year').max(new Date().getFullYear(), 'Year cannot be in the future'),
   category: z.enum(bookCategories),
   url: z.string().url('Please enter a valid URL'),
-  coverImage: z.string().url('Please provide a valid cover image URL'),
+  coverImage: z.string().min(1, 'Please provide a cover image by uploading or generating one.'),
   imageHint: z.string().optional().default('book cover'),
 });
 

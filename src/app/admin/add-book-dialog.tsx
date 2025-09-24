@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useActionState } from 'react';
+import { useState, useEffect, useActionState, ChangeEvent } from 'react';
 import { useFormStatus } from 'react-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -21,8 +21,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
-import { PlusCircle, Wand2, Link as LinkIcon, Loader2 } from 'lucide-react';
+import { PlusCircle, Wand2, Link as LinkIcon, Loader2, Upload } from 'lucide-react';
 import { createBookAction, getCategoryFromUrlAction, generateCoverAction } from '@/lib/actions';
 import { bookCategories, type BookCategory } from '@/lib/types';
 import Image from 'next/image';
@@ -33,7 +32,7 @@ const bookFormSchema = z.object({
   year: z.coerce.number().min(1000).max(new Date().getFullYear()),
   category: z.enum(bookCategories),
   url: z.string().url('Invalid URL'),
-  coverImage: z.string().url('A valid cover image URL is required'),
+  coverImage: z.string().min(1, 'Cover image is required.'),
   imageHint: z.string().optional(),
 });
 
@@ -61,7 +60,7 @@ export default function AddBookDialog() {
   
   const [categoryLoading, setCategoryLoading] = useState(false);
   const [coverLoading, setCoverLoading] = useState(false);
-  const [generatedCover, setGeneratedCover] = useState<string | null>(null);
+  const [coverPreview, setCoverPreview] = useState<string | null>(null);
 
   const form = useForm<BookFormValues>({
     resolver: zodResolver(bookFormSchema),
@@ -101,10 +100,10 @@ export default function AddBookDialog() {
         return;
     }
     setCoverLoading(true);
-    setGeneratedCover(null);
+    setCoverPreview(null);
     const result = await generateCoverAction(title, author);
     if (result.coverImageDataUri) {
-        setGeneratedCover(result.coverImageDataUri);
+        setCoverPreview(result.coverImageDataUri);
         form.setValue('coverImage', result.coverImageDataUri);
         toast({ title: 'Success', description: 'Cover image generated!' });
     } else {
@@ -113,12 +112,25 @@ export default function AddBookDialog() {
     setCoverLoading(false);
   };
 
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const dataUri = reader.result as string;
+        form.setValue('coverImage', dataUri, { shouldValidate: true });
+        setCoverPreview(dataUri);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   useEffect(() => {
     if (formState.success) {
       toast({ title: 'Success', description: formState.message });
       setOpen(false);
       form.reset();
-      setGeneratedCover(null);
+      setCoverPreview(null);
     } else if (formState.message && !formState.success) {
       toast({ variant: 'destructive', title: 'Error', description: formState.message });
     }
@@ -190,23 +202,32 @@ export default function AddBookDialog() {
                 Cover Image
                 </Label>
                 <Button type="button" variant="outline" size="sm" onClick={handleGenerateCover} disabled={coverLoading}>
-                    {coverLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />}
+                    {coverLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <><Wand2 className="h-4 w-4 mr-1" /> AI</>}
                 </Button>
             </div>
             
             <div className="col-span-3 space-y-2">
                 {coverLoading && <div className="aspect-video w-full flex items-center justify-center bg-muted rounded-md"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground"/></div>}
                 
-                {generatedCover && (
+                {coverPreview && !coverLoading && (
                     <div className="relative aspect-video w-full">
-                        <Image src={generatedCover} alt="Generated book cover" fill className="rounded-md object-contain border" />
+                        <Image src={coverPreview} alt="Book cover preview" fill className="rounded-md object-contain border" />
                     </div>
                 )}
                 
-                <Input id="coverImage" name="coverImage" type="url" placeholder="https:// or generate one" required value={form.watch('coverImage')} onChange={(e) => form.setValue('coverImage', e.target.value)} />
-                <p className="text-xs text-muted-foreground">Enter a URL or generate an image with AI.</p>
+                <Input id="coverImageUpload" type="file" accept="image/*" onChange={handleFileChange} className="sr-only" />
+                <Button asChild variant="outline">
+                    <Label htmlFor="coverImageUpload" className="cursor-pointer">
+                        <Upload className="mr-2 h-4 w-4" />
+                        Upload a file
+                    </Label>
+                </Button>
+
+                <p className="text-xs text-muted-foreground">Upload an image or generate one with AI.</p>
+                {form.formState.errors.coverImage && <p className="text-xs text-destructive">{form.formState.errors.coverImage.message}</p>}
             </div>
           </div>
+          <input type="hidden" name="coverImage" value={form.watch('coverImage')} />
           <input type="hidden" name="imageHint" value={form.watch('imageHint')} />
 
           <DialogFooter>
