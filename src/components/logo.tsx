@@ -14,9 +14,9 @@ export default function Logo({ className }: { className?: string }) {
       <Image
         src="https://i.imghippo.com/files/q8273vug.png"
         alt="SD NEGERI JULANG Logo"
-        width={32}
-        height={32}
-        className="h-8 w-8"
+        width={48}
+        height={48}
+        className="h-12 w-12"
       />
       <span>SD NEGERI JULANG</span>
     </Link>
