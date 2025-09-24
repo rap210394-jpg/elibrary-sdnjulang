@@ -24,13 +24,13 @@ export default function Logo({
       <Image
         src="https://i.imghippo.com/files/q8273vug.png"
         alt="SD NEGERI JULANG Logo"
-        width={160}
-        height={160}
-        className="h-40 w-40"
+        width={100}
+        height={100}
+        className="h-24 w-24"
       />
       <div className="flex flex-col leading-tight">
-        <span className="text-3xl">eLibrary</span>
-        <span>SD NEGERI JULANG</span>
+        <span className="text-2xl">eLibrary</span>
+        <span className='text-lg'>SD NEGERI JULANG</span>
       </div>
     </Link>
   );
